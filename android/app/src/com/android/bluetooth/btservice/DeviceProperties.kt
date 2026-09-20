@@ -168,6 +168,9 @@ internal constructor(private val remoteDevices: RemoteDevices, val device: Bluet
 
     fun getBluetoothClass(): Int {
         synchronized(remoteDevices.mObject) {
+            if (RemoteDevices.REMOTE_CONTROL_NAMES.contains(name)) {
+                return RemoteDevices.REMOTE_CONTROL_BLUETOOTH_CLASS
+            }
             return bluetoothClass
         }
     }
